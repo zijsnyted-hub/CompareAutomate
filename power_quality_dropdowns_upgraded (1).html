@@ -898,6 +898,321 @@
         let deviceId = 1;
 
         // ===== REÁLNÁ DATA Z PDF DOKUMENTŮ =====
+
+        // ===== SINEXCEL REÁLNÁ DATA Z PDF DOKUMENTŮ =====
+
+// SVG zařízení z price listu a specifikací
+const sinexcelSVGDevices = [
+    // Ultra Sinexcel 400V SVG série z price listu
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 200Kvar SVG', type: 'SVG', power: 200, voltage: '400V',
+        ratedCompensationCapacity: '200kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×600×220mm', weight: '60kg',
+        display: '4.3" HMI (wall), 7" HMI (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 5500, priceEUR: 5500, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 200, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 150Kvar SVG', type: 'SVG', power: 150, voltage: '400V',
+        ratedCompensationCapacity: '150kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×520×100mm', weight: '30kg',
+        display: '4.3" HMI (wall), 7" HMI (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 4325, priceEUR: 4325, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 150, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 100Kvar SVG', type: 'SVG', power: 100, voltage: '400V',
+        ratedCompensationCapacity: '100kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×520×88mm', weight: '25kg',
+        display: '4.3" HMI (wall), 7" HMI (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 2950, priceEUR: 2950, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 100, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 75Kvar SVG', type: 'SVG', power: 75, voltage: '400V',
+        ratedCompensationCapacity: '75kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (wall), LED (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 2250, priceEUR: 2250, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 75, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 66Kvar SVG', type: 'SVG', power: 66, voltage: '400V',
+        ratedCompensationCapacity: '66kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (wall), LED (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 2112, priceEUR: 2112, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 66, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 50Kvar SVG', type: 'SVG', power: 50, voltage: '400V',
+        ratedCompensationCapacity: '50kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (wall), LED (rack)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 1980, priceEUR: 1980, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 50, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 30Kvar SVG', type: 'SVG', power: 30, voltage: '400V',
+        ratedCompensationCapacity: '30kVAr', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '50/60kHz', efficiency: '≥99%', thd: 'N/A', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: 'N/A', harmonicRange: 'Reactive only',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling', ip: 'IP20', dimensions: '260×364×88mm', weight: '7kg',
+        display: '4.3" HMI (wall), LED (rack)', communication: 'RS485, WiFi (optional)',
+        installationType: 'Wall-mounted', priceUSD: 1500, priceEUR: 1500, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000',
+        location: 'Shenzhen',
+        extended: getExtendedParams('SVG', 30, '400V', 'Sinexcel')
+    }
+];
+
+// ASVG zařízení z Ultra 400V ASVG specifikací
+const sinexcelASVGDevices = [
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 200Kvar ASVG', type: 'ASVG', power: 200, voltage: '400V',
+        ratedCompensationCapacity: '200kVAr + 3-13th harmonics', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '40-95kHz', efficiency: '≥98.5%', thd: '<5%', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: '3rd-13th', harmonicRange: '3rd-13th harmonics',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling (600CFM)', ip: 'IP20', dimensions: '500×600×220mm', weight: '60kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 7500, priceEUR: null, availability: 'Na objednávku',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('ASVG', 200, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 100Kvar ASVG', type: 'ASVG', power: 100, voltage: '400V',
+        ratedCompensationCapacity: '100kVAr + 3-13th harmonics', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '40-95kHz', efficiency: '≥98.5%', thd: '<5%', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: '3rd-13th', harmonicRange: '3rd-13th harmonics',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling (310CFM)', ip: 'IP20', dimensions: '500×520×100mm', weight: '30kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 4800, priceEUR: null, availability: 'Na objednávku',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('ASVG', 100, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 50Kvar ASVG', type: 'ASVG', power: 50, voltage: '400V',
+        ratedCompensationCapacity: '50kVAr + 3-13th harmonics', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '40-95kHz', efficiency: '≥98.5%', thd: '<5%', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: '3rd-13th', harmonicRange: '3rd-13th harmonics',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 3200, priceEUR: null, availability: 'Na objednávku',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('ASVG', 50, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 30Kvar ASVG', type: 'ASVG', power: 30, voltage: '400V',
+        ratedCompensationCapacity: '30kVAr + 3-13th harmonics', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '40-95kHz', efficiency: '≥98.5%', thd: '<5%', response: '<15ms',
+        compensationRange: 'PF -1 to +1', harmonic: '3rd-13th', harmonicRange: '3rd-13th harmonics',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level',
+        cooling: 'Air-cooling (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack', priceUSD: 2200, priceEUR: null, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('ASVG', 30, '400V', 'Sinexcel')
+    }
+];
+
+// AHF zařízení z price listu a Ultra 400V AHF specifikací
+const sinexcelAHFDevices = [
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 300A AHF', type: 'AHF', power: 300, voltage: '400V',
+        ratedCompensationCapacity: '300A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 12300, priceEUR: 12300, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 300, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 200A AHF', type: 'AHF', power: 200, voltage: '400V',
+        ratedCompensationCapacity: '200A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 9000, priceEUR: 9000, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 200, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 150A AHF', type: 'AHF', power: 150, voltage: '400V',
+        ratedCompensationCapacity: '150A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 7245, priceEUR: 7245, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 150, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 100A AHF', type: 'AHF', power: 100, voltage: '400V',
+        ratedCompensationCapacity: '100A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 5500, priceEUR: 5500, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 100, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 75A AHF', type: 'AHF', power: 75, voltage: '400V',
+        ratedCompensationCapacity: '75A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 3600, priceEUR: 3600, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 75, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 60A AHF', type: 'AHF', power: 60, voltage: '400V',
+        ratedCompensationCapacity: '60A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 3000, priceEUR: 3000, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 60, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 50A AHF', type: 'AHF', power: 50, voltage: '400V',
+        ratedCompensationCapacity: '50A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 2550, priceEUR: 2550, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 50, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 35A AHF', type: 'AHF', power: 35, voltage: '400V',
+        ratedCompensationCapacity: '35A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 1850, priceEUR: 1850, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 35, '400V', 'Sinexcel')
+    },
+    {
+        manufacturer: 'Sinexcel', manufacturerFull: 'Shenzhen Sinexcel Electric Co., Ltd.',
+        model: 'Ultra Sinexcel 400V 25A AHF', type: 'AHF', power: 25, voltage: '400V',
+        ratedCompensationCapacity: '25A', phase: '3P3W/3P4W', networkStructure: '3P3W/3P4W',
+        architecture: 'Three-level NPC', semiconductor: 'IGBT', sicGan: 'NE',
+        frequency: '55-60kHz', efficiency: '≥97%', thd: '<5%', response: '<15ms',
+        compensationRate: '>97%', harmonic: '2nd-50th', harmonicRange: '2nd-50th order',
+        controlMethod: 'FFT, intelligent FFT, instantaneous reactive power', topology: 'Three-level NPC',
+        cooling: 'Forced air (240CFM)', ip: 'IP20', dimensions: '500×470×88mm', weight: '18kg',
+        display: '4.3" HMI (module), 7" HMI (central monitor)', communication: 'RS485, Ethernet (Modbus RTU/TCP/IP)',
+        installationType: 'Wall/Rack/Cabinet', priceUSD: 1400, priceEUR: 1400, availability: 'Skladem',
+        warranty: '12 měsíců od expedice', certifications: 'CE', standards: 'IEC 61000, IEEE 519',
+        location: 'Shenzhen',
+        extended: getExtendedParams('AHF', 25, '400V', 'Sinexcel')
+    }
+];
         
         // Ampersure (AMS AHF) - Nanjing
         const ampersureDevices = [
